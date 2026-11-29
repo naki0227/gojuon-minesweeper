@@ -6487,5 +6487,1125 @@
     "category": "気持ち",
     "display": "ほろ苦い",
     "value": "ほろにがい"
+  },
+  {
+    "id": "jat-00928",
+    "language": "ja",
+    "category": "趣味・アウトドア",
+    "display": "ソロキャンプ",
+    "value": "そろきゃんぷ"
+  },
+  {
+    "id": "jat-00929",
+    "language": "ja",
+    "category": "趣味・アウトドア",
+    "display": "寺社巡り",
+    "value": "じしゃめぐり"
+  },
+  {
+    "id": "jat-00930",
+    "language": "ja",
+    "category": "趣味・アウトドア",
+    "display": "星空観察",
+    "value": "ほしぞらかんさつ"
+  },
+  {
+    "id": "jat-00931",
+    "language": "ja",
+    "category": "果物",
+    "display": "ハスカップ",
+    "value": "はすかっぷ"
+  },
+  {
+    "id": "jat-00932",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "お囃子",
+    "value": "おはやし"
+  },
+  {
+    "id": "jat-00933",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "前座",
+    "value": "ぜんざ"
+  },
+  {
+    "id": "jat-00934",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "真打",
+    "value": "しんうち"
+  },
+  {
+    "id": "jat-00935",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "舞台挨拶",
+    "value": "ぶたいあいさつ"
+  },
+  {
+    "id": "jat-00936",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "初舞台",
+    "value": "はつぶたい"
+  },
+  {
+    "id": "jat-00937",
+    "language": "ja",
+    "category": "工具",
+    "display": "金切りばさみ",
+    "value": "かなきりばさみ"
+  },
+  {
+    "id": "jat-00938",
+    "language": "ja",
+    "category": "工具",
+    "display": "やっとこ",
+    "value": "やっとこ"
+  },
+  {
+    "id": "jat-00939",
+    "language": "ja",
+    "category": "掃除・洗濯",
+    "display": "床みがき",
+    "value": "ゆかみがき"
+  },
+  {
+    "id": "jat-00940",
+    "language": "ja",
+    "category": "建物・施設",
+    "display": "展望台",
+    "value": "てんぼうだい"
+  },
+  {
+    "id": "jat-00941",
+    "language": "ja",
+    "category": "家のつくり",
+    "display": "瓦屋根",
+    "value": "かわらやね"
+  },
+  {
+    "id": "jat-00942",
+    "language": "ja",
+    "category": "家のつくり",
+    "display": "天井裏",
+    "value": "てんじょううら"
+  },
+  {
+    "id": "jat-00943",
+    "language": "ja",
+    "category": "自然・風景",
+    "display": "流氷",
+    "value": "りゅうひょう"
+  },
+  {
+    "id": "jat-00944",
+    "language": "ja",
+    "category": "仕事・会社",
+    "display": "休憩室",
+    "value": "きゅうけいしつ"
+  },
+  {
+    "id": "jat-00945",
+    "language": "ja",
+    "category": "性格",
+    "display": "あまのじゃく",
+    "value": "あまのじゃく"
+  },
+  {
+    "id": "jat-00946",
+    "language": "ja",
+    "category": "性格",
+    "display": "天然",
+    "value": "てんねん"
+  },
+  {
+    "id": "jat-00947",
+    "language": "ja",
+    "category": "野菜",
+    "display": "葉わさび",
+    "value": "はわさび"
+  },
+  {
+    "id": "jat-00948",
+    "language": "ja",
+    "category": "野菜",
+    "display": "赤かぶ",
+    "value": "あかかぶ"
+  },
+  {
+    "id": "jat-00949",
+    "language": "ja",
+    "category": "調味料",
+    "display": "だし醤油",
+    "value": "だしじょうゆ"
+  },
+  {
+    "id": "jat-00950",
+    "language": "ja",
+    "category": "飲み物",
+    "display": "ホットココア",
+    "value": "ほっとここあ"
+  },
+  {
+    "id": "jat-00951",
+    "language": "ja",
+    "category": "健康・病気",
+    "display": "肉離れ",
+    "value": "にくばなれ"
+  },
+  {
+    "id": "jat-00952",
+    "language": "ja",
+    "category": "健康・病気",
+    "display": "深爪",
+    "value": "ふかづめ"
+  },
+  {
+    "id": "jat-00953",
+    "language": "ja",
+    "category": "健康・病気",
+    "display": "耳鳴り",
+    "value": "みみなり"
+  },
+  {
+    "id": "jat-00954",
+    "language": "ja",
+    "category": "健康・病気",
+    "display": "いびき",
+    "value": "いびき"
+  },
+  {
+    "id": "jat-00955",
+    "language": "ja",
+    "category": "時間・こよみ",
+    "display": "月初め",
+    "value": "つきはじめ"
+  },
+  {
+    "id": "jat-00956",
+    "language": "ja",
+    "category": "時間・こよみ",
+    "display": "年度末",
+    "value": "ねんどまつ"
+  },
+  {
+    "id": "jat-00957",
+    "language": "ja",
+    "category": "時間・こよみ",
+    "display": "仏滅",
+    "value": "ぶつめつ"
+  },
+  {
+    "id": "jat-00958",
+    "language": "ja",
+    "category": "時間・こよみ",
+    "display": "友引",
+    "value": "ともびき"
+  },
+  {
+    "id": "jat-00959",
+    "language": "ja",
+    "category": "時間・こよみ",
+    "display": "三が日",
+    "value": "さんがにち"
+  },
+  {
+    "id": "jat-00960",
+    "language": "ja",
+    "category": "音楽",
+    "display": "ハミング",
+    "value": "はみんぐ"
+  },
+  {
+    "id": "jat-00961",
+    "language": "ja",
+    "category": "音楽",
+    "display": "卒業ソング",
+    "value": "そつぎょうそんぐ"
+  },
+  {
+    "id": "jat-00962",
+    "language": "ja",
+    "category": "音楽",
+    "display": "ファンファーレ",
+    "value": "ふぁんふぁーれ"
+  },
+  {
+    "id": "jat-00963",
+    "language": "ja",
+    "category": "人・家族",
+    "display": "婿",
+    "value": "むこ"
+  },
+  {
+    "id": "jat-00964",
+    "language": "ja",
+    "category": "人・家族",
+    "display": "三つ子",
+    "value": "みつご"
+  },
+  {
+    "id": "jat-00965",
+    "language": "ja",
+    "category": "気持ち",
+    "display": "待ち遠しい",
+    "value": "まちどおしい"
+  },
+  {
+    "id": "jat-00966",
+    "language": "ja",
+    "category": "気持ち",
+    "display": "悔し泣き",
+    "value": "くやしなき"
+  },
+  {
+    "id": "jat-00967",
+    "language": "ja",
+    "category": "交通・道路",
+    "display": "徐行",
+    "value": "じょこう"
+  },
+  {
+    "id": "jat-00968",
+    "language": "ja",
+    "category": "趣味・アウトドア",
+    "display": "アクアリウム",
+    "value": "あくありうむ"
+  },
+  {
+    "id": "jat-00969",
+    "language": "ja",
+    "category": "果物",
+    "display": "プラム",
+    "value": "ぷらむ"
+  },
+  {
+    "id": "jat-00970",
+    "language": "ja",
+    "category": "果物",
+    "display": "ゴールデンキウイ",
+    "value": "ごーるでんきうい"
+  },
+  {
+    "id": "jat-00971",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "舞台装置",
+    "value": "ぶたいそうち"
+  },
+  {
+    "id": "jat-00972",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "衣装合わせ",
+    "value": "いしょうあわせ"
+  },
+  {
+    "id": "jat-00973",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "開演",
+    "value": "かいえん"
+  },
+  {
+    "id": "jat-00974",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "終演",
+    "value": "しゅうえん"
+  },
+  {
+    "id": "jat-00975",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "立ち見",
+    "value": "たちみ"
+  },
+  {
+    "id": "jat-00976",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "お芝居",
+    "value": "おしばい"
+  },
+  {
+    "id": "jat-00977",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "掛け合い",
+    "value": "かけあい"
+  },
+  {
+    "id": "jat-00978",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "ボケとツッコミ",
+    "value": "ぼけとつっこみ"
+  },
+  {
+    "id": "jat-00979",
+    "language": "ja",
+    "category": "工具",
+    "display": "鉄のこ",
+    "value": "てつのこ"
+  },
+  {
+    "id": "jat-00980",
+    "language": "ja",
+    "category": "工具",
+    "display": "メガネレンチ",
+    "value": "めがねれんち"
+  },
+  {
+    "id": "jat-00981",
+    "language": "ja",
+    "category": "工具",
+    "display": "パイプレンチ",
+    "value": "ぱいぷれんち"
+  },
+  {
+    "id": "jat-00982",
+    "language": "ja",
+    "category": "工具",
+    "display": "タッカー",
+    "value": "たっかー"
+  },
+  {
+    "id": "jat-00983",
+    "language": "ja",
+    "category": "建物・施設",
+    "display": "駅ビル",
+    "value": "えきびる"
+  },
+  {
+    "id": "jat-00984",
+    "language": "ja",
+    "category": "建物・施設",
+    "display": "温泉旅館",
+    "value": "おんせんりょかん"
+  },
+  {
+    "id": "jat-00985",
+    "language": "ja",
+    "category": "家のつくり",
+    "display": "床暖房",
+    "value": "ゆかだんぼう"
+  },
+  {
+    "id": "jat-00986",
+    "language": "ja",
+    "category": "家のつくり",
+    "display": "縁の下",
+    "value": "えんのした"
+  },
+  {
+    "id": "jat-00987",
+    "language": "ja",
+    "category": "自然・風景",
+    "display": "原生林",
+    "value": "げんせいりん"
+  },
+  {
+    "id": "jat-00988",
+    "language": "ja",
+    "category": "自然・風景",
+    "display": "並木",
+    "value": "なみき"
+  },
+  {
+    "id": "jat-00989",
+    "language": "ja",
+    "category": "仕事・会社",
+    "display": "社員旅行",
+    "value": "しゃいんりょこう"
+  },
+  {
+    "id": "jat-00990",
+    "language": "ja",
+    "category": "仕事・会社",
+    "display": "残業時間",
+    "value": "ざんぎょうじかん"
+  },
+  {
+    "id": "jat-00991",
+    "language": "ja",
+    "category": "仕事・会社",
+    "display": "取締役",
+    "value": "とりしまりやく"
+  },
+  {
+    "id": "jat-00992",
+    "language": "ja",
+    "category": "性格",
+    "display": "お節介",
+    "value": "おせっかい"
+  },
+  {
+    "id": "jat-00993",
+    "language": "ja",
+    "category": "性格",
+    "display": "お茶目",
+    "value": "おちゃめ"
+  },
+  {
+    "id": "jat-00994",
+    "language": "ja",
+    "category": "調味料",
+    "display": "練りわさび",
+    "value": "ねりわさび"
+  },
+  {
+    "id": "jat-00995",
+    "language": "ja",
+    "category": "健康・病気",
+    "display": "とびひ",
+    "value": "とびひ"
+  },
+  {
+    "id": "jat-00996",
+    "language": "ja",
+    "category": "健康・病気",
+    "display": "食あたり",
+    "value": "しょくあたり"
+  },
+  {
+    "id": "jat-00997",
+    "language": "ja",
+    "category": "健康・病気",
+    "display": "歯ぎしり",
+    "value": "はぎしり"
+  },
+  {
+    "id": "jat-00998",
+    "language": "ja",
+    "category": "健康・病気",
+    "display": "腱鞘炎",
+    "value": "けんしょうえん"
+  },
+  {
+    "id": "jat-00999",
+    "language": "ja",
+    "category": "時間・こよみ",
+    "display": "昼過ぎ",
+    "value": "ひるすぎ"
+  },
+  {
+    "id": "jat-01000",
+    "language": "ja",
+    "category": "時間・こよみ",
+    "display": "夜更け",
+    "value": "よふけ"
+  },
+  {
+    "id": "jat-01001",
+    "language": "ja",
+    "category": "時間・こよみ",
+    "display": "再来年",
+    "value": "さらいねん"
+  },
+  {
+    "id": "jat-01002",
+    "language": "ja",
+    "category": "時間・こよみ",
+    "display": "上旬",
+    "value": "じょうじゅん"
+  },
+  {
+    "id": "jat-01003",
+    "language": "ja",
+    "category": "音楽",
+    "display": "テーマソング",
+    "value": "てーまそんぐ"
+  },
+  {
+    "id": "jat-01004",
+    "language": "ja",
+    "category": "人・家族",
+    "display": "三世代",
+    "value": "さんせだい"
+  },
+  {
+    "id": "jat-01005",
+    "language": "ja",
+    "category": "人・家族",
+    "display": "兄弟げんか",
+    "value": "きょうだいげんか"
+  },
+  {
+    "id": "jat-01006",
+    "language": "ja",
+    "category": "台所用品",
+    "display": "お弁当箱",
+    "value": "おべんとうばこ"
+  },
+  {
+    "id": "jat-01007",
+    "language": "ja",
+    "category": "交通・道路",
+    "display": "車止め",
+    "value": "くるまどめ"
+  },
+  {
+    "id": "jat-01008",
+    "language": "ja",
+    "category": "趣味・アウトドア",
+    "display": "鉄道写真",
+    "value": "てつどうしゃしん"
+  },
+  {
+    "id": "jat-01009",
+    "language": "ja",
+    "category": "趣味・アウトドア",
+    "display": "御城印",
+    "value": "ごじょういん"
+  },
+  {
+    "id": "jat-01010",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "ものまね芸人",
+    "value": "ものまねげいにん"
+  },
+  {
+    "id": "jat-01011",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "お披露目",
+    "value": "おひろめ"
+  },
+  {
+    "id": "jat-01012",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "幕開け",
+    "value": "まくあけ"
+  },
+  {
+    "id": "jat-01013",
+    "language": "ja",
+    "category": "工具",
+    "display": "ハンマードリル",
+    "value": "はんまーどりる"
+  },
+  {
+    "id": "jat-01014",
+    "language": "ja",
+    "category": "工具",
+    "display": "ワイヤーブラシ",
+    "value": "わいやーぶらし"
+  },
+  {
+    "id": "jat-01015",
+    "language": "ja",
+    "category": "掃除・洗濯",
+    "display": "洗濯日和",
+    "value": "せんたくびより"
+  },
+  {
+    "id": "jat-01016",
+    "language": "ja",
+    "category": "掃除・洗濯",
+    "display": "シーツ交換",
+    "value": "しーつこうかん"
+  },
+  {
+    "id": "jat-01017",
+    "language": "ja",
+    "category": "掃除・洗濯",
+    "display": "掃除ロボット",
+    "value": "そうじろぼっと"
+  },
+  {
+    "id": "jat-01018",
+    "language": "ja",
+    "category": "掃除・洗濯",
+    "display": "洗濯洗剤",
+    "value": "せんたくせんざい"
+  },
+  {
+    "id": "jat-01019",
+    "language": "ja",
+    "category": "建物・施設",
+    "display": "公衆トイレ",
+    "value": "こうしゅうといれ"
+  },
+  {
+    "id": "jat-01020",
+    "language": "ja",
+    "category": "建物・施設",
+    "display": "消防団",
+    "value": "しょうぼうだん"
+  },
+  {
+    "id": "jat-01021",
+    "language": "ja",
+    "category": "建物・施設",
+    "display": "児童館",
+    "value": "じどうかん"
+  },
+  {
+    "id": "jat-01022",
+    "language": "ja",
+    "category": "建物・施設",
+    "display": "老人ホーム",
+    "value": "ろうじんほーむ"
+  },
+  {
+    "id": "jat-01023",
+    "language": "ja",
+    "category": "建物・施設",
+    "display": "ゲームセンター",
+    "value": "げーむせんたー"
+  },
+  {
+    "id": "jat-01024",
+    "language": "ja",
+    "category": "建物・施設",
+    "display": "ボウリング場",
+    "value": "ぼうりんぐじょう"
+  },
+  {
+    "id": "jat-01025",
+    "language": "ja",
+    "category": "建物・施設",
+    "display": "スケート場",
+    "value": "すけーとじょう"
+  },
+  {
+    "id": "jat-01026",
+    "language": "ja",
+    "category": "家のつくり",
+    "display": "中二階",
+    "value": "ちゅうにかい"
+  },
+  {
+    "id": "jat-01027",
+    "language": "ja",
+    "category": "家のつくり",
+    "display": "玄関ホール",
+    "value": "げんかんほーる"
+  },
+  {
+    "id": "jat-01028",
+    "language": "ja",
+    "category": "家のつくり",
+    "display": "庭木",
+    "value": "にわき"
+  },
+  {
+    "id": "jat-01029",
+    "language": "ja",
+    "category": "自然・風景",
+    "display": "山並み",
+    "value": "やまなみ"
+  },
+  {
+    "id": "jat-01030",
+    "language": "ja",
+    "category": "自然・風景",
+    "display": "さざ波",
+    "value": "さざなみ"
+  },
+  {
+    "id": "jat-01031",
+    "language": "ja",
+    "category": "自然・風景",
+    "display": "せせらぎ",
+    "value": "せせらぎ"
+  },
+  {
+    "id": "jat-01032",
+    "language": "ja",
+    "category": "自然・風景",
+    "display": "満天の星",
+    "value": "まんてんのほし"
+  },
+  {
+    "id": "jat-01033",
+    "language": "ja",
+    "category": "仕事・会社",
+    "display": "有休",
+    "value": "ゆうきゅう"
+  },
+  {
+    "id": "jat-01034",
+    "language": "ja",
+    "category": "仕事・会社",
+    "display": "新卒",
+    "value": "しんそつ"
+  },
+  {
+    "id": "jat-01035",
+    "language": "ja",
+    "category": "仕事・会社",
+    "display": "中途採用",
+    "value": "ちゅうとさいよう"
+  },
+  {
+    "id": "jat-01036",
+    "language": "ja",
+    "category": "仕事・会社",
+    "display": "決算期",
+    "value": "けっさんき"
+  },
+  {
+    "id": "jat-01037",
+    "language": "ja",
+    "category": "性格",
+    "display": "正直者",
+    "value": "しょうじきもの"
+  },
+  {
+    "id": "jat-01038",
+    "language": "ja",
+    "category": "野菜",
+    "display": "新じゃが",
+    "value": "しんじゃが"
+  },
+  {
+    "id": "jat-01039",
+    "language": "ja",
+    "category": "飲み物",
+    "display": "いちごミルク",
+    "value": "いちごみるく"
+  },
+  {
+    "id": "jat-01040",
+    "language": "ja",
+    "category": "健康・病気",
+    "display": "寝ぐせ",
+    "value": "ねぐせ"
+  },
+  {
+    "id": "jat-01041",
+    "language": "ja",
+    "category": "時間・こよみ",
+    "display": "下旬",
+    "value": "げじゅん"
+  },
+  {
+    "id": "jat-01042",
+    "language": "ja",
+    "category": "時間・こよみ",
+    "display": "中旬",
+    "value": "ちゅうじゅん"
+  },
+  {
+    "id": "jat-01043",
+    "language": "ja",
+    "category": "音楽",
+    "display": "バラード",
+    "value": "ばらーど"
+  },
+  {
+    "id": "jat-01044",
+    "language": "ja",
+    "category": "人・家族",
+    "display": "親孝行",
+    "value": "おやこうこう"
+  },
+  {
+    "id": "jat-01045",
+    "language": "ja",
+    "category": "気持ち",
+    "display": "ほのぼの",
+    "value": "ほのぼの"
+  },
+  {
+    "id": "jat-01046",
+    "language": "ja",
+    "category": "台所用品",
+    "display": "竹串",
+    "value": "たけぐし"
+  },
+  {
+    "id": "jat-01047",
+    "language": "ja",
+    "category": "交通・道路",
+    "display": "車間距離",
+    "value": "しゃかんきょり"
+  },
+  {
+    "id": "jat-01048",
+    "language": "ja",
+    "category": "趣味・アウトドア",
+    "display": "デイキャンプ",
+    "value": "でいきゃんぷ"
+  },
+  {
+    "id": "jat-01049",
+    "language": "ja",
+    "category": "趣味・アウトドア",
+    "display": "野鳥観察",
+    "value": "やちょうかんさつ"
+  },
+  {
+    "id": "jat-01050",
+    "language": "ja",
+    "category": "趣味・アウトドア",
+    "display": "化石掘り",
+    "value": "かせきほり"
+  },
+  {
+    "id": "jat-01051",
+    "language": "ja",
+    "category": "果物",
+    "display": "白いちご",
+    "value": "しろいちご"
+  },
+  {
+    "id": "jat-01052",
+    "language": "ja",
+    "category": "果物",
+    "display": "冷凍みかん",
+    "value": "れいとうみかん"
+  },
+  {
+    "id": "jat-01053",
+    "language": "ja",
+    "category": "果物",
+    "display": "フルーツ盛り",
+    "value": "ふるーつもり"
+  },
+  {
+    "id": "jat-01054",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "通し稽古",
+    "value": "とおしげいこ"
+  },
+  {
+    "id": "jat-01055",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "ゲネプロ",
+    "value": "げねぷろ"
+  },
+  {
+    "id": "jat-01056",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "当日券",
+    "value": "とうじつけん"
+  },
+  {
+    "id": "jat-01057",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "チケット",
+    "value": "ちけっと"
+  },
+  {
+    "id": "jat-01058",
+    "language": "ja",
+    "category": "舞台・芸能",
+    "display": "満員御礼",
+    "value": "まんいんおんれい"
+  },
+  {
+    "id": "jat-01059",
+    "language": "ja",
+    "category": "工具",
+    "display": "ボール盤",
+    "value": "ぼーるばん"
+  },
+  {
+    "id": "jat-01060",
+    "language": "ja",
+    "category": "工具",
+    "display": "ジグソー",
+    "value": "じぐそー"
+  },
+  {
+    "id": "jat-01061",
+    "language": "ja",
+    "category": "掃除・洗濯",
+    "display": "部分洗い",
+    "value": "ぶぶんあらい"
+  },
+  {
+    "id": "jat-01062",
+    "language": "ja",
+    "category": "掃除・洗濯",
+    "display": "しみ取り",
+    "value": "しみとり"
+  },
+  {
+    "id": "jat-01063",
+    "language": "ja",
+    "category": "掃除・洗濯",
+    "display": "落ち葉掃き",
+    "value": "おちばはき"
+  },
+  {
+    "id": "jat-01064",
+    "language": "ja",
+    "category": "掃除・洗濯",
+    "display": "雪かき",
+    "value": "ゆきかき"
+  },
+  {
+    "id": "jat-01065",
+    "language": "ja",
+    "category": "掃除・洗濯",
+    "display": "草むしり",
+    "value": "くさむしり"
+  },
+  {
+    "id": "jat-01066",
+    "language": "ja",
+    "category": "交通・道路",
+    "display": "右折レーン",
+    "value": "うせつれーん"
+  },
+  {
+    "id": "jat-01067",
+    "language": "ja",
+    "category": "建物・施設",
+    "display": "官公庁",
+    "value": "かんこうちょう"
+  },
+  {
+    "id": "jat-01068",
+    "language": "ja",
+    "category": "建物・施設",
+    "display": "税務署",
+    "value": "ぜいむしょ"
+  },
+  {
+    "id": "jat-01069",
+    "language": "ja",
+    "category": "建物・施設",
+    "display": "保健所",
+    "value": "ほけんじょ"
+  },
+  {
+    "id": "jat-01070",
+    "language": "ja",
+    "category": "建物・施設",
+    "display": "休憩所",
+    "value": "きゅうけいじょ"
+  },
+  {
+    "id": "jat-01071",
+    "language": "ja",
+    "category": "建物・施設",
+    "display": "仮設住宅",
+    "value": "かせつじゅうたく"
+  },
+  {
+    "id": "jat-01072",
+    "language": "ja",
+    "category": "家のつくり",
+    "display": "床柱",
+    "value": "とこばしら"
+  },
+  {
+    "id": "jat-01073",
+    "language": "ja",
+    "category": "家のつくり",
+    "display": "欄干",
+    "value": "らんかん"
+  },
+  {
+    "id": "jat-01074",
+    "language": "ja",
+    "category": "家のつくり",
+    "display": "玄関ドア",
+    "value": "げんかんどあ"
+  },
+  {
+    "id": "jat-01075",
+    "language": "ja",
+    "category": "家のつくり",
+    "display": "ウッドデッキ",
+    "value": "うっどでっき"
+  },
+  {
+    "id": "jat-01076",
+    "language": "ja",
+    "category": "家のつくり",
+    "display": "サンルーム",
+    "value": "さんるーむ"
+  },
+  {
+    "id": "jat-01077",
+    "language": "ja",
+    "category": "性格",
+    "display": "寂しがり",
+    "value": "さびしがり"
+  },
+  {
+    "id": "jat-01078",
+    "language": "ja",
+    "category": "性格",
+    "display": "ひょうきん",
+    "value": "ひょうきん"
+  },
+  {
+    "id": "jat-01079",
+    "language": "ja",
+    "category": "野菜",
+    "display": "葉ねぎ",
+    "value": "はねぎ"
+  },
+  {
+    "id": "jat-01080",
+    "language": "ja",
+    "category": "飲み物",
+    "display": "ジンジャーティー",
+    "value": "じんじゃーてぃー"
+  },
+  {
+    "id": "jat-01081",
+    "language": "ja",
+    "category": "健康・病気",
+    "display": "ふらつき",
+    "value": "ふらつき"
+  },
+  {
+    "id": "jat-01082",
+    "language": "ja",
+    "category": "健康・病気",
+    "display": "だるさ",
+    "value": "だるさ"
+  },
+  {
+    "id": "jat-01083",
+    "language": "ja",
+    "category": "時間・こよみ",
+    "display": "半日",
+    "value": "はんにち"
+  },
+  {
+    "id": "jat-01084",
+    "language": "ja",
+    "category": "気持ち",
+    "display": "ありがたい",
+    "value": "ありがたい"
+  },
+  {
+    "id": "jat-01085",
+    "language": "ja",
+    "category": "気持ち",
+    "display": "じれったい",
+    "value": "じれったい"
+  },
+  {
+    "id": "jat-01086",
+    "language": "ja",
+    "category": "台所用品",
+    "display": "揚げ鍋",
+    "value": "あげなべ"
+  },
+  {
+    "id": "jat-01087",
+    "language": "ja",
+    "category": "交通・道路",
+    "display": "スクールゾーン",
+    "value": "すくーるぞーん"
   }
 ]
