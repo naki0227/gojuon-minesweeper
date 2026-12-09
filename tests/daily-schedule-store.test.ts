@@ -5,6 +5,7 @@ import { join } from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { incomingPublicKeyPem, sealIncoming } from "../src/daily/incoming";
 import {
   decryptSchedule,
   encryptSchedule,
@@ -17,12 +18,20 @@ const COMING: DailyEntry[] = [
 ];
 
 // Loads src/daily/schedule.ts afresh, run from a folder that holds the
-// given encrypted file (or none), with DAILY_SCHEDULE_KEY set or not.
-async function loadSchedule(encrypted: string | null, key?: Buffer) {
+// given encrypted file (or none) and sealed batches, with
+// DAILY_SCHEDULE_KEY set or not.
+async function loadSchedule(
+  encrypted: string | null,
+  key?: Buffer,
+  batches: Record<string, string> = {},
+) {
   const root = mkdtempSync(join(tmpdir(), "daily-"));
-  mkdirSync(join(root, "src/daily"), { recursive: true });
+  mkdirSync(join(root, "src/daily/incoming"), { recursive: true });
   if (encrypted !== null) {
     writeFileSync(join(root, "src/daily/schedule.upcoming.enc"), encrypted);
+  }
+  for (const [name, text] of Object.entries(batches)) {
+    writeFileSync(join(root, "src/daily/incoming", name), text);
   }
   vi.spyOn(process, "cwd").mockReturnValue(root);
   vi.stubEnv("DAILY_SCHEDULE_KEY", key ? key.toString("base64") : "");
@@ -56,6 +65,28 @@ describe("encrypted schedule", () => {
     const schedule = await loadSchedule(encryptSchedule(COMING, KEY), KEY);
     expect(schedule.DAILY_SCHEDULE.at(-1)).toEqual(COMING[0]);
     expect(schedule.requireFullSchedule()).toBe(schedule.DAILY_SCHEDULE);
+  });
+
+  it("adds the sealed batches after the coming days, in file order", async () => {
+    const pem = incomingPublicKeyPem(KEY);
+    const batch = (date: string, questionId: string) =>
+      sealIncoming([{ date, questionId, opened: ["あ"] }], pem);
+    const schedule = await loadSchedule(encryptSchedule(COMING, KEY), KEY, {
+      "2098-12-20.enc": batch("2098-12-20", "jam-00002"),
+      "2099-01-05.enc": batch("2099-01-05", "jam-00003"),
+    });
+    expect(schedule.DAILY_SCHEDULE.slice(-3)).toEqual([
+      COMING[0],
+      { date: "2099-01-02", questionId: "jam-00002", opened: ["あ"] },
+      { date: "2099-01-05", questionId: "jam-00003", opened: ["あ"] },
+    ]);
+  });
+
+  it("stops planning without the key when only batches exist", async () => {
+    const schedule = await loadSchedule(null, undefined, {
+      "2099-01-01.enc": sealIncoming(COMING, incomingPublicKeyPem(KEY)),
+    });
+    expect(() => schedule.requireFullSchedule()).toThrow(/DAILY_SCHEDULE_KEY/);
   });
 
   it("loads only released days without the key, and planning stops", async () => {
