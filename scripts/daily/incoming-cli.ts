@@ -1,39 +1,37 @@
 /// <reference types="node" />
-// The incoming days of 今日の一問 (see incoming.ts).
+// The incoming days of 今日の一問 (see src/daily/incoming.ts).
 // Without the key (a Claude Code session):
 //   npx tsx scripts/daily/incoming-cli.ts plan YYYY-MM-DD [days=7]
 //     picks the days into src/daily/schedule.incoming.json (git-ignored),
-//     where the 豆知識 are written by hand. The dates are only an order:
-//     the merge puts the days after the last planned one.
+//     where the 豆知識 are written by hand. The dates are an order and a
+//     floor: the days go after the last planned one, never before these.
 //   npx tsx scripts/daily/incoming-cli.ts seal
-//     seals that file into schedule.incoming.enc and deletes it
+//     seals that file into src/daily/incoming/<first date>.enc and deletes
+//     it. A PR with only that file is merged as it is.
 // With DAILY_SCHEDULE_KEY (Actions):
-//   ... incoming-cli.ts merge    opens schedule.incoming.enc into the schedule
 //   ... incoming-cli.ts pubkey   prints the public key for incoming.pub.pem
 import { randomInt } from "node:crypto";
-import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 
 import releasedSchedule from "../../src/daily/schedule.json";
+import { incomingPublicKeyPem, sealIncoming } from "../../src/daily/incoming";
 import {
   addDays,
-  currentPuzzleDate,
-  requireFullSchedule,
   scheduleKey,
-  writeUpcoming,
   type DailyEntry,
 } from "../../src/daily/schedule";
-import {
-  incomingPublicKeyPem,
-  mergeIncoming,
-  openIncoming,
-  sealIncoming,
-} from "./incoming";
 import { LEAKED, pickDay } from "./pick";
 
 const DIR = join(process.cwd(), "src/daily");
 const PLAIN_FILE = join(DIR, "schedule.incoming.json");
-const SEALED_FILE = join(DIR, "schedule.incoming.enc");
+const SEALED_DIR = join(DIR, "incoming");
 const PUBLIC_KEY_FILE = join(DIR, "incoming.pub.pem");
 const released = releasedSchedule as DailyEntry[];
 
@@ -50,7 +48,7 @@ if (command === "plan") {
     throw new Error("usage: plan YYYY-MM-DD [days]");
   }
   const days = Number(args[1] ?? 7);
-  // Coming days are unknown here; the merge in Actions drops any repeat.
+  // Coming days are unknown here; loading the schedule drops any repeat.
   const used = new Set([
     ...released.map((entry) => entry.questionId),
     ...LEAKED,
@@ -67,27 +65,20 @@ if (command === "plan") {
   console.log(`Wrote ${PLAIN_FILE}; add the trivia, then run "seal".`);
 } else if (command === "seal") {
   const entries = JSON.parse(readFileSync(PLAIN_FILE, "utf8")) as DailyEntry[];
+  const first = [...entries].map((entry) => entry.date).sort()[0];
+  if (!first) throw new Error(`${PLAIN_FILE} has no days`);
+  const sealedFile = join(SEALED_DIR, `${first}.enc`);
+  if (existsSync(sealedFile)) throw new Error(`${sealedFile} already exists`);
+  mkdirSync(SEALED_DIR, { recursive: true });
   writeFileSync(
-    SEALED_FILE,
+    sealedFile,
     sealIncoming(entries, readFileSync(PUBLIC_KEY_FILE, "utf8")),
   );
   rmSync(PLAIN_FILE);
-  console.log(`Sealed ${entries.length} days into ${SEALED_FILE}.`);
-} else if (command === "merge") {
-  if (!existsSync(SEALED_FILE)) throw new Error(`${SEALED_FILE} not found`);
-  const key = requireKey();
-  const releasedLast = released.at(-1)?.date ?? "";
-  const result = mergeIncoming(
-    requireFullSchedule().filter((entry) => entry.date > releasedLast),
-    openIncoming(readFileSync(SEALED_FILE, "utf8"), key),
-    { released, today: currentPuzzleDate(new Date()), leaked: LEAKED },
-  );
-  writeUpcoming(result.upcoming);
-  rmSync(SEALED_FILE);
-  for (const line of result.log) console.log(line);
+  console.log(`Sealed ${entries.length} days into ${sealedFile}.`);
 } else if (command === "pubkey") {
   process.stdout.write(incomingPublicKeyPem(requireKey()));
 } else {
-  console.error("usage: incoming-cli.ts plan | seal | merge | pubkey");
+  console.error("usage: incoming-cli.ts plan | seal | pubkey");
   process.exit(2);
 }

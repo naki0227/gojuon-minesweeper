@@ -6,8 +6,8 @@ name: Daily Plan
 # The repository is public, so the coming days are encrypted with the
 # DAILY_SCHEDULE_KEY secret and this log shows dates only. The PR has no
 # trivia: the weekly Claude Code session plans days with 豆知識 and sends
-# them in sealed (Daily Incoming), which keeps the schedule 10 days ahead,
-# so this only fills in when that has not happened.
+# them in sealed (src/daily/incoming/), which keeps the schedule 10 days
+# ahead, so this only fills in when that has not happened.
 #
 # Needs "Allow GitHub Actions to create and approve pull requests" in the
 # repository's Settings → Actions → General.

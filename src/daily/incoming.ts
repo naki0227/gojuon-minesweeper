@@ -1,10 +1,12 @@
 /// <reference types="node" />
 // Days of 今日の一問 planned outside Actions (with their 豆知識), sent in
-// without the schedule key. The sender seals them with a public key
-// (src/daily/incoming.pub.pem); only Actions, which holds
-// DAILY_SCHEDULE_KEY, can derive the private key, open them and merge
-// them into schedule.upcoming.enc. The repository is public, so nothing
-// here may print an answer.
+// without the schedule key. The sender seals each batch with a public key
+// (src/daily/incoming.pub.pem) into src/daily/incoming/<date>.enc, and the
+// PR merges it as it is: nothing is committed back by a bot. Whoever holds
+// DAILY_SCHEDULE_KEY (the publish in Deploy Web, the planning) derives the
+// private key and adds the batches after the planned days when the
+// schedule loads (schedule.ts). Only scripts and tests may import this.
+// The repository is public, so nothing here may print an answer.
 import {
   createCipheriv,
   createDecipheriv,
@@ -18,8 +20,26 @@ import {
   type KeyObject,
 } from "node:crypto";
 
-import { QUESTIONS } from "../../src/data/questions";
-import { addDays, type DailyEntry } from "../../src/daily/schedule";
+import { QUESTIONS } from "../data/questions";
+import { addDays } from "./dates";
+import type { DailyEntry } from "./schedule";
+
+// Planned for 2026-10-28 to 11-08 while the repository was private; the
+// plan became readable when it went public, so these are never used.
+export const LEAKED = [
+  "jam-04966",
+  "jam-00709",
+  "jam-13609",
+  "daily-ja-08-11",
+  "jam-12802",
+  "jam-02590",
+  "jam-01566",
+  "jam-13544",
+  "jam-13458",
+  "jam-12432",
+  "jam-07443",
+  "jam-04573",
+];
 
 // PKCS#8 DER header of a raw 32-byte X25519 private key.
 const X25519_PKCS8_PREFIX = Buffer.from(
@@ -105,25 +125,28 @@ export type MergeResult = {
   log: string[];
 };
 
-// Adds the incoming days, in their order, after the last planned day (or
-// from tomorrow when the schedule has run out). Their own dates are only
-// an order: a PR merged late must never change a day already online, so
-// nothing planned is replaced, and no question is used twice.
+// Adds the incoming days, in their order, after the last planned day, but
+// never before the first date they were planned for (when the schedule
+// has run out). The result depends only on the files, not on the day it
+// runs, so every publish places a batch on the same dates. Nothing planned
+// is replaced, and no question is used twice: a batch already in the
+// schedule adds nothing.
 export function mergeIncoming(
   upcoming: readonly DailyEntry[],
   incoming: readonly DailyEntry[],
-  options: { released: readonly DailyEntry[]; today: string; leaked: string[] },
+  options: { released: readonly DailyEntry[]; leaked: readonly string[] },
 ): MergeResult {
   const all = [...options.released, ...upcoming];
   const used = new Set([
     ...all.map((entry) => entry.questionId),
     ...options.leaked,
   ]);
-  const last = all.at(-1)?.date ?? options.today;
-  let date = addDays(last > options.today ? last : options.today, 1);
+  const sorted = [...incoming].sort((a, b) => a.date.localeCompare(b.date));
+  const last = all.at(-1)?.date;
+  const first = sorted[0]?.date ?? "";
+  let date = last && addDays(last, 1) > first ? addDays(last, 1) : first;
   const added: DailyEntry[] = [];
   const log: string[] = [];
-  const sorted = [...incoming].sort((a, b) => a.date.localeCompare(b.date));
   for (const [index, entry] of sorted.entries()) {
     const question = QUESTIONS.find((item) => item.id === entry.questionId);
     if (!question || question.language !== "ja" || entry.opened.length === 0) {

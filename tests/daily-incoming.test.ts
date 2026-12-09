@@ -7,7 +7,7 @@ import {
   mergeIncoming,
   openIncoming,
   sealIncoming,
-} from "../scripts/daily/incoming";
+} from "../src/daily/incoming";
 import { ELIGIBLE } from "../scripts/daily/pick";
 import type { DailyEntry } from "../src/daily/schedule";
 
@@ -35,7 +35,7 @@ describe("sealed incoming days", () => {
 describe("merging incoming days", () => {
   const released = [day("2026-11-01", d!)];
   const upcoming = [day("2026-11-05", b!), day("2026-11-06", c!)];
-  const options = { released, today: "2026-11-04", leaked: [] };
+  const options = { released, leaked: [] };
 
   it("adds the days after the last planned one, never replacing any", () => {
     const result = mergeIncoming(
@@ -51,9 +51,26 @@ describe("merging incoming days", () => {
     ]);
   });
 
-  it("starts from tomorrow when the schedule has run out", () => {
-    const result = mergeIncoming([], [day("2026-11-01", a!)], options);
-    expect(result.upcoming).toEqual([day("2026-11-05", a!)]);
+  it("starts on its own first date when the schedule has run out", () => {
+    const result = mergeIncoming(
+      [],
+      [day("2026-11-09", a!), day("2026-11-08", c!)],
+      options,
+    );
+    expect(result.upcoming).toEqual([
+      day("2026-11-08", c!),
+      day("2026-11-09", a!),
+    ]);
+  });
+
+  it("adds nothing for a batch already in the schedule", () => {
+    const once = mergeIncoming(upcoming, [day("2026-11-07", a!)], options);
+    const twice = mergeIncoming(
+      once.upcoming,
+      [day("2026-11-07", a!)],
+      options,
+    );
+    expect(twice.upcoming).toEqual(once.upcoming);
   });
 
   it("never reuses a question and drops trivia of the wrong length", () => {

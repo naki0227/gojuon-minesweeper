@@ -5,12 +5,13 @@ import {
   createHmac,
   randomBytes,
 } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { QUESTIONS, primaryAnswer, questionPrompt } from "../data/questions";
 import type { Question } from "../data/types";
 import { dailyUrl, shortDate } from "./dates";
+import { LEAKED, mergeIncoming, openIncoming } from "./incoming";
 import releasedSchedule from "./schedule.json";
 
 // The whole schedule names every coming day's answer, so only scripts and
@@ -39,10 +40,14 @@ export type DailyEntry = {
 // The repository is public, so only days already online stay readable in
 // schedule.json. Coming days live in schedule.upcoming.enc, encrypted with
 // AES-256-GCM under DAILY_SCHEDULE_KEY (32 bytes, base64; an Actions secret).
+// Days planned in a Claude Code session arrive as sealed batches in
+// src/daily/incoming/ (incoming.ts) and are added after those, in file
+// name order, as the schedule loads.
 // Without the key only the released days load, which is enough for tests;
 // publishing and planning call requireFullSchedule() and stop instead.
 // Scripts and tests run from the repository root (npm run ...).
 const UPCOMING_FILE = join(process.cwd(), "src/daily/schedule.upcoming.enc");
+const INCOMING_DIR = join(process.cwd(), "src/daily/incoming");
 
 export function scheduleKey(): Buffer | undefined {
   const value = process.env.DAILY_SCHEDULE_KEY;
@@ -76,12 +81,31 @@ export function decryptSchedule(text: string, key: Buffer): DailyEntry[] {
   return JSON.parse(body.toString("utf8")) as DailyEntry[];
 }
 
+export function incomingFiles(): string[] {
+  if (!existsSync(INCOMING_DIR)) return [];
+  return readdirSync(INCOMING_DIR)
+    .filter((name) => name.endsWith(".enc"))
+    .sort()
+    .map((name) => join(INCOMING_DIR, name));
+}
+
 function loadUpcoming(): DailyEntry[] | undefined {
-  if (!existsSync(UPCOMING_FILE)) return [];
   const key = scheduleKey();
-  return key
+  if (!key)
+    return existsSync(UPCOMING_FILE) || incomingFiles().length > 0
+      ? undefined
+      : [];
+  let upcoming = existsSync(UPCOMING_FILE)
     ? decryptSchedule(readFileSync(UPCOMING_FILE, "utf8"), key)
-    : undefined;
+    : [];
+  for (const file of incomingFiles()) {
+    upcoming = mergeIncoming(
+      upcoming,
+      openIncoming(readFileSync(file, "utf8"), key),
+      { released: releasedSchedule as DailyEntry[], leaked: LEAKED },
+    ).upcoming;
+  }
+  return upcoming;
 }
 
 const upcoming = loadUpcoming();
